@@ -4,7 +4,7 @@ Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/)
 
 ## Send your first request
 
-1. [Create an account and API key](https://dashboard.therouter.ai/).
+1. [Create an account and API key](https://t.chatinone.com/s/jyzS1eqr).
 2. Set the key in your shell. Keep it out of source control and shared logs.
 
    ```sh
