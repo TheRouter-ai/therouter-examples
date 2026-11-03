@@ -1,20 +1,34 @@
-# therouter-examples
+# TheRouter API examples
 
-Examples and starter templates for integrating TheRouter.ai.
+Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/), a gateway for using models from multiple providers through one API. This repository contains a minimal cURL example; see the [documentation](https://therouter.ai/docs/quickstart/) for current model IDs, supported features and setup details.
 
-## What you'll find (roadmap)
-- Example integration snippets (curl / JS / Python)
-- Templates for common stacks (agents, workflow apps, dashboards)
-- Minimal reference implementations for routing strategies
+## Send your first request
 
-## Quickstart
-1. Create a TheRouter account and get your API key
-2. Set `THEROUTER_API_KEY` in your environment (or pass it directly)
-3. Run the example in the relevant folder
+1. [Create an account and API key](https://dashboard.therouter.ai/).
+2. Set the key in your shell. Keep it out of source control and shared logs.
 
-Docs: https://therouter.ai/docs/
+   ```sh
+   export THEROUTER_API_KEY="your-api-key"
+   ```
 
-## Contributing
-- Add a new example under a folder with its own README
-- Keep dependencies minimal
-- Include a short "how to run" section
+3. Run a request with a model available to your account. Requests may incur charges; check the [model catalog and pricing](https://therouter.ai/models/) first.
+
+   ```sh
+   curl https://api.therouter.ai/v1/chat/completions \
+     -H "Authorization: Bearer $THEROUTER_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "model": "anthropic/claude-sonnet-4.5",
+       "messages": [{"role": "user", "content": "Explain what this API does in one sentence."}]
+     }'
+   ```
+
+A successful response contains an assistant message in `choices`. If a model is unavailable or returns an error, check your key, balance and the [current model catalog](https://therouter.ai/models/) before trying another model.
+
+## AI coding tools
+
+- [Claude Code integration](https://therouter.ai/docs/guides/guides/claude-code-integration/)
+- [Cursor and other coding tools](https://therouter.ai/docs/quickstart/)
+- [API reference and quickstart](https://therouter.ai/docs/quickstart/)
+
+The example uses the OpenAI-compatible Chat Completions endpoint. Coding clients may use different API protocols and configuration options; follow the guide for your specific client.
