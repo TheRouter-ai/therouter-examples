@@ -1,6 +1,6 @@
 # TheRouter API examples
 
-Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/), a gateway for using models from multiple providers through one API. This repository contains a minimal cURL example; see the [documentation](https://therouter.ai/docs/quickstart/) for current model IDs, supported features and setup details.
+Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/), a gateway for using models from multiple providers through one API. Run a model request or export recent public gateway measurements. See the [documentation](https://therouter.ai/docs/quickstart/) for current model IDs and setup.
 
 ## Send your first request
 
@@ -24,6 +24,29 @@ Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/)
    ```
 
 A successful response contains an assistant message in `choices`. If a model is unavailable or returns an error, check your key, balance and the [current model catalog](https://therouter.ai/models/) before trying another model.
+
+## Export public LLM benchmarks
+
+The public snapshot contains model success rates, average time to first token, average latency, output tokens per second, and sample-size ranges measured on TheRouter production traffic. The snapshot's UTC timestamp and `window_days` define the observation period.
+
+With Python 3, export the current snapshot. This runs a read-only request and requires no key.
+
+```sh
+python3 public_benchmarks.py > therouter-benchmarks.csv
+```
+
+To share a reproducible example, save the JSON and export that same snapshot later.
+
+```sh
+curl --fail --silent --show-error https://api.therouter.ai/v1/public/benchmarks \
+  --output therouter-benchmarks.json
+python3 public_benchmarks.py therouter-benchmarks.json > therouter-benchmarks.csv
+```
+
+Sample ranges are broad for privacy. Blank timing cells mean the snapshot has no eligible timing measurement for that field. Production workloads differ by model and over time, so use these measurements as a starting point for your own workload test.
+
+- [Browse the live table and methodology](https://therouter.ai/benchmarks/)
+- [Connect your own provider key](https://therouter.ai/docs/guides/overview/auth/byok/?utm_source=github&utm_medium=referral&utm_campaign=therouter_benchmark_examples_20261206#verify-your-first-byok-request)
 
 ## AI coding tools
 
