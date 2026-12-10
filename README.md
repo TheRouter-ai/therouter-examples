@@ -59,6 +59,23 @@ node aiplug_quickstart.mjs
 
 The example sends one request to `openai/gpt-4o-mini` and prints the reply. To use another chat model, pass its exact [TheRouter model ID](https://therouter.ai/models/) as the first argument. Model usage is billed according to your account and route.
 
+## Send Python chat requests with any-llm
+
+Install the tested SDK and set `THEROUTER_API_KEY` as above.
+
+```sh
+python -m pip install any-llm-sdk==1.58.0
+python any_llm_quickstart.py
+```
+
+The example uses any-llm's custom OpenAI-compatible client. It checks the authenticated model catalog, then sends one standard request and one streaming request using `openai/gpt-4o-mini`. To select another model, pass its exact catalog ID as the first argument. Chat requests use your account balance.
+
+## Add a LibreChat custom endpoint
+
+Set `THEROUTER_API_KEY` in your LibreChat environment and add the `endpoints.custom` entry in [librechat-therouter.yaml](librechat-therouter.yaml) to your current configuration. Restart LibreChat and choose **TheRouter**. The starter model IDs are `openai/gpt-4o-mini` and `anthropic/claude-haiku-4.5`. Title and summary generation are disabled in the example.
+
+Use `apiKey: "user_provided"` if each LibreChat user should enter their own key. See the [LibreChat custom endpoint guide](https://www.librechat.ai/docs/quick_start/custom_endpoints).
+
 ## AI coding tools
 
 - [Claude Code integration](https://therouter.ai/docs/guides/guides/claude-code-integration/)

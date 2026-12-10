@@ -1,0 +1,16 @@
+version: 1.3.11
+
+endpoints:
+  custom:
+    - name: "TheRouter"
+      iconURL: "https://therouter.ai/logo-black.svg"
+      apiKey: "${THEROUTER_API_KEY}"
+      baseURL: "https://api.therouter.ai/v1"
+      models:
+        default:
+          - openai/gpt-4o-mini
+          - anthropic/claude-haiku-4.5
+        fetch: false
+      titleConvo: false
+      summarize: false
+      modelDisplayLabel: "TheRouter"
