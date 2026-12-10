@@ -74,7 +74,7 @@ The example uses any-llm's custom OpenAI-compatible client. It checks the authen
 
 Set `THEROUTER_API_KEY` in your LibreChat environment and add the `endpoints.custom` entry in [librechat-therouter.yaml](librechat-therouter.yaml) to your current configuration. Restart LibreChat and choose **TheRouter**. The starter model IDs are `openai/gpt-4o-mini` and `anthropic/claude-haiku-4.5`. Title and summary generation are disabled in the example.
 
-Use `apiKey: "user_provided"` if each LibreChat user should enter their own key. See the [LibreChat custom endpoint guide](https://www.librechat.ai/docs/quick_start/custom_endpoints).
+Use `apiKey: "user_provided"` if each LibreChat user should enter their own **TheRouter API key**. To route through your own upstream provider account, [add and verify a provider key in TheRouter](https://therouter.ai/docs/guides/overview/auth/byok/?utm_source=github&utm_medium=referral&utm_campaign=therouter_integration_examples_20261210#verify-your-first-byok-request). See the [LibreChat custom endpoint guide](https://www.librechat.ai/docs/quick_start/custom_endpoints) for LibreChat settings.
 
 ## AI coding tools
 
