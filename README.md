@@ -1,10 +1,10 @@
 # TheRouter API examples
 
-Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/), a gateway for using models from multiple providers through one API. Run a model request or export recent public gateway measurements. See the [documentation](https://therouter.ai/docs/quickstart/) for current model IDs and setup.
+Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/), a gateway for using models from multiple providers through one API. Run a model request or export recent public gateway measurements. See the [documentation](https://therouter.ai/docs/quickstart/?utm_source=github&utm_medium=referral&utm_campaign=therouter_integration_examples_20261210) for current model IDs and setup.
 
 ## Send your first request
 
-1. [Create an account and API key](https://t.chatinone.com/s/jyzS1eqr).
+1. [Create an account and API key](https://dashboard.therouter.ai/register?utm_source=github&utm_medium=referral&utm_campaign=therouter_integration_examples_20261210).
 2. Set the key in your shell. Keep it out of source control and shared logs.
 
    ```sh
