@@ -48,6 +48,17 @@ Sample ranges are broad for privacy. Blank timing cells mean the snapshot has no
 - [Browse the live table and methodology](https://therouter.ai/benchmarks/)
 - [Connect your own provider key](https://therouter.ai/docs/guides/overview/auth/byok/?utm_source=github&utm_medium=referral&utm_campaign=therouter_benchmark_examples_20261206#verify-your-first-byok-request)
 
+## Send a chat request with AIPlug
+
+[AIPlug 0.2.4](https://github.com/mgks/aiplug/releases/tag/v0.2.4) includes the `therouter` transport. With Node.js 20 or newer and `THEROUTER_API_KEY` set, run:
+
+```sh
+npm install --no-save aiplug@0.2.4
+node aiplug_quickstart.mjs
+```
+
+The example sends one request to `openai/gpt-4o-mini` and prints the reply. To use another chat model, pass its exact [TheRouter model ID](https://therouter.ai/models/) as the first argument. Model usage is billed according to your account and route.
+
 ## AI coding tools
 
 - [Claude Code integration](https://therouter.ai/docs/guides/guides/claude-code-integration/)
