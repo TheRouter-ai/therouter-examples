@@ -76,6 +76,22 @@ Set `THEROUTER_API_KEY` in your LibreChat environment and add the `endpoints.cus
 
 Use `apiKey: "user_provided"` if each LibreChat user should enter their own **TheRouter API key**. To route through your own upstream provider account, [add and verify a provider key in TheRouter](https://therouter.ai/docs/guides/overview/auth/byok/?utm_source=github&utm_medium=referral&utm_campaign=therouter_integration_examples_20261210#verify-your-first-byok-request). See the [LibreChat custom endpoint guide](https://www.librechat.ai/docs/quick_start/custom_endpoints) for LibreChat settings.
 
+## Check a custom provider with GitHub Copilot CLI
+
+With [Copilot CLI 1.0.127](https://github.com/github/copilot-cli/releases/tag/v1.0.127)
+installed, set `THEROUTER_API_KEY` to a
+[TheRouter workspace API key](https://dashboard.therouter.ai/register?utm_source=github&utm_medium=referral&utm_campaign=therouter_copilot_cli_20261216).
+Run this from the examples checkout.
+
+```sh
+sh copilot_first_request.sh
+```
+
+Expect `OK`. The script uses a temporary working directory and CLI configuration,
+sends a short prompt to the live provider and skips GitHub sign-in. Model usage follows
+your account's billing. Supply an exact model ID as the first argument to test another
+compatible chat model. See the [manual setup](https://therouter.ai/docs/guides/guides/coding-tools/?utm_source=github&utm_medium=referral&utm_campaign=therouter_copilot_cli_20261216#github-copilot-cli).
+
 ## AI coding tools
 
 - [Claude Code integration](https://therouter.ai/docs/guides/guides/claude-code-integration/)
