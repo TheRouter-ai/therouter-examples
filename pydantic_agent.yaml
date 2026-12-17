@@ -1,0 +1,7 @@
+model:
+  name: openai-chat:openai/gpt-4o-mini
+  provider:
+    OpenAICompatible:
+      name: therouter
+      base_url: https://api.therouter.ai/v1
+      api_key: {env: THEROUTER_API_KEY}

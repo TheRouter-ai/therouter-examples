@@ -70,6 +70,23 @@ python any_llm_quickstart.py
 
 The example uses any-llm's custom OpenAI-compatible client. It checks the authenticated model catalog, then sends one standard request and one streaming request using `openai/gpt-4o-mini`. To select another model, pass its exact catalog ID as the first argument. Chat requests use your account balance.
 
+## Load a gateway from a Pydantic AI AgentSpec
+
+Set `THEROUTER_API_KEY` to a workspace API key. See the
+[TheRouter quickstart](https://therouter.ai/docs/quickstart/?utm_source=github&utm_medium=referral&utm_campaign=therouter_pydantic_agentspec_20261217)
+to get a key and check available models. Run these commands from the examples checkout.
+
+```sh
+python -m pip install 'pydantic-ai-slim[openai,spec]==2.82.0'
+python pydantic_agent_spec.py
+```
+
+The runner loads [pydantic_agent.yaml](pydantic_agent.yaml) with `Agent.from_file()`
+and sends a short Chat Completions prompt to `openai/gpt-4o-mini`. Expect a short
+confirmation such as `OK`. The spec stores the environment variable name and
+Pydantic AI reads the key when it builds the provider. Usage follows your
+account's billing. See the [Pydantic AI AgentSpec reference](https://pydantic.dev/docs/ai/core-concepts/agent-spec/).
+
 ## Add a LibreChat custom endpoint
 
 Set `THEROUTER_API_KEY` in your LibreChat environment and add the `endpoints.custom` entry in [librechat-therouter.yaml](librechat-therouter.yaml) to your current configuration. Restart LibreChat and choose **TheRouter**. The starter model IDs are `openai/gpt-4o-mini` and `anthropic/claude-haiku-4.5`. Title and summary generation are disabled in the example.
