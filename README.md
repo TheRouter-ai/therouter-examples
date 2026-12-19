@@ -109,6 +109,30 @@ sends a short prompt to the live provider and skips GitHub sign-in. Model usage 
 your account's billing. Supply an exact model ID as the first argument to test another
 compatible chat model. See the [manual setup](https://therouter.ai/docs/guides/guides/coding-tools/?utm_source=github&utm_medium=referral&utm_campaign=therouter_copilot_cli_20261216#github-copilot-cli).
 
+## Run a first request in goose
+
+This custom provider was tested with [goose CLI 1.64.0](https://github.com/aaif-goose/goose/releases/tag/v1.64.0).
+Set `THEROUTER_API_KEY` to a
+[TheRouter workspace API key](https://dashboard.therouter.ai/register?utm_source=github&utm_medium=referral&utm_campaign=therouter_goose_20261219).
+The [provider JSON](goose-therouter.json) contains the variable name and a starter model, with no credentials.
+
+On macOS or Linux, from the examples checkout:
+
+```sh
+mkdir -p ~/.config/goose/custom_providers
+cp -i goose-therouter.json ~/.config/goose/custom_providers/custom_therouter.json
+goose run --provider custom_therouter --model openai/gpt-4o-mini \
+  --no-profile --no-session --max-turns 1 --quiet --text 'Reply with exactly OK.'
+```
+
+Expect a short confirmation such as `OK`. The command makes one streaming chat
+request without loading your configured extensions or resuming a session.
+goose's custom OpenAI-compatible JSON takes the full Chat Completions URL
+(`https://api.therouter.ai/v1/chat/completions`). Add another chat model to the
+JSON using its exact [catalog ID](https://therouter.ai/models/) and its context
+limit. Requests follow your workspace's billing. For Windows and other setup
+methods, see [goose's custom provider instructions](https://github.com/aaif-goose/goose/blob/v1.64.0/documentation/docs/getting-started/providers.md#configure-custom-provider).
+
 ## AI coding tools
 
 - [Claude Code integration](https://therouter.ai/docs/guides/guides/claude-code-integration/)
