@@ -25,6 +25,19 @@ Start with an OpenAI-compatible request to [TheRouter.ai](https://therouter.ai/)
 
 A successful response contains an assistant message in `choices`. If a model is unavailable or returns an error, check your key, balance and the [current model catalog](https://therouter.ai/models/) before trying another model.
 
+### Check browser CORS
+
+The Chat Completions endpoint supports cross-origin preflight for `POST` requests with `Authorization` and `Content-Type`. Check the current policy without an API key.
+
+```sh
+curl -i -X OPTIONS https://api.therouter.ai/v1/chat/completions \
+  -H 'Origin: https://example.org' \
+  -H 'Access-Control-Request-Method: POST' \
+  -H 'Access-Control-Request-Headers: authorization,content-type'
+```
+
+Expect HTTP 204, an allowed origin matching the request origin, and both requested headers in `Access-Control-Allow-Headers`. Keep the workspace key on your backend when building a browser app.
+
 ## Export public LLM benchmarks
 
 The public snapshot contains model success rates, average time to first token, average latency, output tokens per second, and sample-size ranges measured on TheRouter production traffic. The snapshot's UTC timestamp and `window_days` define the observation period.
