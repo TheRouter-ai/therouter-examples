@@ -133,6 +133,24 @@ JSON using its exact [catalog ID](https://therouter.ai/models/) and its context
 limit. Requests follow your workspace's billing. For Windows and other setup
 methods, see [goose's custom provider instructions](https://github.com/aaif-goose/goose/blob/v1.64.0/documentation/docs/getting-started/providers.md#configure-custom-provider).
 
+## Check a custom gateway in n8n
+
+Import [the workflow JSON](n8n-custom-endpoint-check.json) into n8n. The example
+uses the built-in [Custom Model Endpoint](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.custommodelendpoint)
+node in Chat Completions mode, verified in n8n 3.6.8.
+
+1. Open **Check Chat Completions** and create a **Custom Model Endpoint** credential.
+2. Set the base URL to `https://api.therouter.ai/v1`, select **Bearer Token**,
+   and enter your [TheRouter workspace API key](https://dashboard.therouter.ai/register?utm_source=github&utm_medium=referral&utm_campaign=therouter_n8n_20261219).
+3. Run the workflow manually. Look for `OK` in `text`, and inspect
+   `response.usage` for usage reported on that request.
+
+The workflow starts inactive, contains no credential, and sends one metered
+request per manual run to `openai/gpt-4o-mini`. It uses a short output cap and
+leaves n8n context headers off. To check a different route, change the model ID
+in the node. Use the base URL ending in `/v1` because n8n appends
+`/chat/completions`.
+
 ## AI coding tools
 
 - [Claude Code integration](https://therouter.ai/docs/guides/guides/claude-code-integration/)

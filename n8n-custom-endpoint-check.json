@@ -1,0 +1,82 @@
+{
+  "name": "Check an OpenAI-compatible model and its token usage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "44eae270-c090-46ae-9cf1-82df054389af",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "customModelEndpointApi",
+        "model": {
+          "__rl": true,
+          "value": "openai/gpt-4o-mini",
+          "mode": "id"
+        },
+        "apiFormat": "chatCompletions",
+        "messages": {
+          "message": [
+            {
+              "role": "user",
+              "content": "Reply with exactly OK."
+            }
+          ]
+        },
+        "sendContextHeaders": false,
+        "options": {
+          "maxTokens": 12,
+          "temperature": 0,
+          "timeout": 15000
+        }
+      },
+      "id": "7c71ac82-0863-4899-bfea-822940444d8a",
+      "name": "Check Chat Completions",
+      "type": "@n8n/n8n-nodes-langchain.customModelEndpoint",
+      "typeVersion": 1,
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Connect and test once\n\nIn **Check Chat Completions**, create a **Custom Model Endpoint** credential with **Bearer Token**. Set the base URL to `https://api.therouter.ai/v1`, then enter a TheRouter workspace API key in the credential.\n\nRun manually. The node returns `text`, `finishReason`, and `response.usage` on success. Set another model ID explicitly to test another compatible route. Every run sends one metered prompt.",
+        "height": 304,
+        "width": 550
+      },
+      "id": "120f2553-6a31-403b-8e8c-3fe046d158d5",
+      "name": "Setup and expected output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -48
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Check Chat Completions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
